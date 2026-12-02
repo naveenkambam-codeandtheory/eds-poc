@@ -3,6 +3,8 @@ coverage/*
 logs/*
 node_modules/*
 .agents/
+.claude
+.vscode
 
 helix-importer-ui
 .DS_Store
@@ -12,3 +14,6 @@ helix-importer-ui
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md
+
+# nested app deps
+apps/*/node_modules/
