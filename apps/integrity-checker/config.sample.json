@@ -1,0 +1,7 @@
+{
+  "_comment": "Sample request body for POST /api/scans. Tokens are passed per-request and never stored or logged.",
+  "siteUrl": "https://main--your-site--your-org.aem.live",
+  "checkExternal": true,
+  "maxPages": 500,
+  "inventory": { "type": "da", "org": "your-org", "repo": "your-site" }
+}
