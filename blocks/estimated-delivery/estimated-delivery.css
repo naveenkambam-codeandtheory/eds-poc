@@ -1,0 +1,77 @@
+.estimated-delivery .estimated-delivery-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid var(--dark-color);
+  border-radius: 8px;
+  background-color: var(--light-color);
+}
+
+.estimated-delivery h3 {
+  margin-top: 0;
+}
+
+.estimated-delivery .estimated-delivery-form {
+  display: grid;
+  gap: 8px;
+}
+
+.estimated-delivery .estimated-delivery-form label {
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+}
+
+.estimated-delivery .estimated-delivery-form select,
+.estimated-delivery .estimated-delivery-form input {
+  padding: 8px 12px;
+  border: 1px solid var(--dark-color);
+  border-radius: 4px;
+  font: inherit;
+  font-size: var(--body-font-size-s);
+}
+
+.estimated-delivery .estimated-delivery-form button {
+  margin: 8px 0 0;
+  cursor: pointer;
+}
+
+.estimated-delivery .estimated-delivery-form button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.estimated-delivery .estimated-delivery-result {
+  margin-top: 16px;
+  min-height: 3em;
+}
+
+.estimated-delivery .estimated-delivery-result.loading {
+  opacity: 0.6;
+}
+
+.estimated-delivery .estimated-delivery-result p {
+  margin: 4px 0;
+  font-size: var(--body-font-size-s);
+}
+
+.estimated-delivery .estimated-delivery-placeholder {
+  color: var(--dark-color);
+  font-style: italic;
+}
+
+.estimated-delivery .estimated-delivery-product {
+  margin: 0 0 4px;
+}
+
+.estimated-delivery .estimated-delivery-status {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.estimated-delivery .estimated-delivery-status.in-stock { color: #1a7f37; }
+.estimated-delivery .estimated-delivery-status.low-stock { color: #b25e00; }
+.estimated-delivery .estimated-delivery-status.out-of-stock { color: #c9252d; }
+
+.estimated-delivery .estimated-delivery-error {
+  color: #c9252d;
+}
