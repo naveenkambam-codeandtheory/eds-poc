@@ -1,8 +1,27 @@
+const API_PATH = '/api/frescopa/estimated-delivery';
+const LOCAL_EDGE_FUNCTION_ORIGIN = 'http://127.0.0.1:7676';
+const GENERIC_ERROR = 'Unable to check estimated delivery right now.';
+
 const DEFAULTS = {
   title: 'When will it arrive?',
   cta: 'Check estimated delivery',
-  endpoint: '/api/frescopa/estimated-delivery',
 };
+
+let defaultApiUrl;
+
+/**
+ * Local dev (aem up) has no CDN routing, so call the edge function dev server directly.
+ * Deployed, the relative path is routed to the edge function by the CDN (cdn.yaml).
+ * @returns {string} default endpoint URL
+ */
+function getDefaultApiUrl() {
+  if (!defaultApiUrl) {
+    const { hostname } = window.location;
+    const isLocalDev = hostname === 'localhost' || hostname === '127.0.0.1';
+    defaultApiUrl = isLocalDev ? `${LOCAL_EDGE_FUNCTION_ORIGIN}${API_PATH}` : API_PATH;
+  }
+  return defaultApiUrl;
+}
 
 const PRODUCTS = [
   { value: 'house-blend-medium-roast', label: 'House Blend - Medium Roast' },
@@ -20,7 +39,7 @@ function readContent(block) {
   return {
     title: title || DEFAULTS.title,
     cta: cta || DEFAULTS.cta,
-    endpoint: endpoint || DEFAULTS.endpoint,
+    endpoint: endpoint || getDefaultApiUrl(),
   };
 }
 
@@ -32,6 +51,42 @@ function el(tag, props = {}, ...children) {
   });
   node.append(...children);
   return node;
+}
+
+/**
+ * Calls the edge function.
+ * @param {string} endpoint endpoint URL
+ * @param {string} sku product sku
+ * @param {string} postcode delivery postcode
+ * @param {AbortSignal} signal abort signal
+ * @returns {Promise<object>} parsed response body
+ */
+async function fetchEstimatedDelivery(endpoint, sku, postcode, signal) {
+  const url = new URL(endpoint, window.location.href);
+  url.search = new URLSearchParams({ sku, postcode }).toString();
+  // no-store: the response is personalized, never reuse a cached copy in the browser
+  const response = await fetch(url, { signal, cache: 'no-store' });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const err = new Error(body.message || body.error || GENERIC_ERROR);
+    err.code = body.code;
+    throw err;
+  }
+  return body;
+}
+
+/**
+ * Separates "function unreachable" from deliberate API errors (e.g. UNKNOWN_SKU).
+ * @param {Error} err error to describe
+ * @returns {string} message for the user
+ */
+function formatError(err) {
+  if (err.code) return err.message;
+  const { hostname } = window.location;
+  if (hostname === 'localhost' || hostname === '127.0.0.1') {
+    return 'Could not reach the edge function. Is "aio aem edge-functions serve" running on http://127.0.0.1:7676?';
+  }
+  return 'Could not check delivery right now. Please try again.';
 }
 
 function renderResult(result, data) {
@@ -70,28 +125,39 @@ export default function decorate(block) {
     button,
   );
 
+  const showError = (message) => {
+    result.replaceChildren(el('p', { className: 'estimated-delivery-error', role: 'alert' }, message));
+  };
+
+  let activeRequest;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const url = new URL(endpoint, window.location.href);
-    url.searchParams.set('sku', select.value);
-    url.searchParams.set('postcode', postcode.value.trim());
+    const code = postcode.value.trim();
+    if (!code) {
+      showError('Postcode required.');
+      postcode.focus();
+      return;
+    }
+
+    // cancel any in-flight request so a slow older response can't overwrite a newer one
+    activeRequest?.abort();
+    const controller = new AbortController();
+    activeRequest = controller;
 
     button.disabled = true;
     result.classList.add('loading');
     result.replaceChildren(el('p', {}, 'Checking…'));
     try {
-      const resp = await fetch(url);
-      const data = await resp.json();
-      if (!resp.ok) {
-        result.replaceChildren(el('p', { className: 'estimated-delivery-error', role: 'alert' }, data.message || 'Something went wrong.'));
-      } else {
-        renderResult(result, data);
-      }
+      const data = await fetchEstimatedDelivery(endpoint, select.value, code, controller.signal);
+      renderResult(result, data);
     } catch (err) {
-      result.replaceChildren(el('p', { className: 'estimated-delivery-error', role: 'alert' }, 'Could not check delivery right now. Please try again.'));
+      if (err.name === 'AbortError') return;
+      showError(formatError(err));
     } finally {
-      button.disabled = false;
-      result.classList.remove('loading');
+      if (activeRequest === controller) {
+        button.disabled = false;
+        result.classList.remove('loading');
+      }
     }
   });
 
