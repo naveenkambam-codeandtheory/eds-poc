@@ -1,0 +1,82 @@
+.live-delivery .live-delivery-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid var(--dark-color);
+  border-radius: 8px;
+  background-color: var(--light-color);
+}
+
+.live-delivery h3 {
+  margin-top: 0;
+}
+
+.live-delivery .live-delivery-form {
+  display: grid;
+  gap: 12px;
+}
+
+.live-delivery .live-delivery-field {
+  display: grid;
+  gap: 4px;
+}
+
+.live-delivery .live-delivery-field label {
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+}
+
+.live-delivery .live-delivery-field select,
+.live-delivery .live-delivery-field input {
+  padding: 8px 12px;
+  border: 1px solid var(--dark-color);
+  border-radius: 4px;
+  font: inherit;
+  font-size: var(--body-font-size-s);
+}
+
+.live-delivery .live-delivery-form button {
+  margin: 4px 0 0;
+  cursor: pointer;
+}
+
+.live-delivery .live-delivery-form button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.live-delivery .live-delivery-result {
+  margin-top: 16px;
+  min-height: 3em;
+}
+
+.live-delivery .live-delivery-result.loading {
+  opacity: 0.6;
+}
+
+.live-delivery .live-delivery-result p {
+  margin: 4px 0;
+  font-size: var(--body-font-size-s);
+}
+
+.live-delivery .live-delivery-product {
+  margin: 0 0 4px;
+}
+
+.live-delivery .live-delivery-status {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.live-delivery .live-delivery-status.in-stock { color: #1a7f37; }
+.live-delivery .live-delivery-status.low-stock { color: #b25e00; }
+.live-delivery .live-delivery-status.out-of-stock { color: #c9252d; }
+
+.live-delivery .live-delivery-note {
+  color: var(--dark-color);
+  font-size: var(--body-font-size-xs);
+}
+
+.live-delivery .live-delivery-error {
+  color: #c9252d;
+}
