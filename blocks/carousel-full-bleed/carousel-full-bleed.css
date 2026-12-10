@@ -1,0 +1,281 @@
+/* carousel-full-bleed: full-bleed photo slides (white fade baked into the image),
+   copy on the right, round prev/next arrows on desktop, dots below on mobile/tablet */
+
+/* full-bleed: release the section's 1200px content width for this block only */
+.carousel-full-bleed-container .carousel-full-bleed-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.carousel-full-bleed {
+  --carousel-full-bleed-font: "avenir next", avenir, helvetica, arial, sans-serif;
+  --carousel-full-bleed-text: #3c3c3c;
+  --carousel-full-bleed-heading: #170f5f;
+  --carousel-full-bleed-link: #1010eb;
+  --carousel-full-bleed-bg: #fff;
+  --carousel-full-bleed-panel: rgb(255 255 255 / 80%);
+  --carousel-full-bleed-dot-border: #979797;
+
+  position: relative;
+  background-color: var(--carousel-full-bleed-bg);
+  color: var(--carousel-full-bleed-text);
+  font-family: var(--carousel-full-bleed-font);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.carousel-full-bleed .carousel-full-bleed-slides-container {
+  position: relative;
+}
+
+.carousel-full-bleed .carousel-full-bleed-slides,
+.carousel-full-bleed .carousel-full-bleed-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel-full-bleed .carousel-full-bleed-slides {
+  display: flex;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  overflow: scroll clip;
+  scrollbar-width: none;
+}
+
+.carousel-full-bleed .carousel-full-bleed-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-full-bleed .carousel-full-bleed-slide {
+  position: relative;
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  scroll-snap-align: start;
+}
+
+/* mobile: photo on top at 150% width anchored top-left (source: background-size 150% auto) */
+.carousel-full-bleed .carousel-full-bleed-slide-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.carousel-full-bleed .carousel-full-bleed-slide-image picture,
+.carousel-full-bleed .carousel-full-bleed-slide-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-full-bleed .carousel-full-bleed-slide-image img {
+  max-width: none;
+  object-fit: cover;
+  object-position: left top;
+}
+
+/* translucent copy panel overlaps the bottom 12.5% of the photo */
+.carousel-full-bleed .carousel-full-bleed-slide-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: -12.5%;
+  padding: 20px 40px 0;
+  background-color: var(--carousel-full-bleed-panel);
+}
+
+.carousel-full-bleed .carousel-full-bleed-slide-content p {
+  margin: 0;
+  font-family: var(--carousel-full-bleed-font);
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--carousel-full-bleed-text);
+}
+
+.carousel-full-bleed .carousel-full-bleed-slide-content p.carousel-full-bleed-eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.carousel-full-bleed .carousel-full-bleed-slide-content :is(h1, h2, h3) {
+  margin: 0;
+  font-family: var(--carousel-full-bleed-font);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 30px;
+  color: var(--carousel-full-bleed-heading);
+}
+
+/* outlined pill CTA */
+main .carousel-full-bleed .carousel-full-bleed-cta a:any-link,
+main .carousel-full-bleed a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 32px 0;
+  border: 1px solid var(--carousel-full-bleed-link);
+  border-radius: 24px;
+  padding: 0 32px;
+  background-color: transparent;
+  color: var(--carousel-full-bleed-link);
+  font-family: var(--carousel-full-bleed-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color 0.5s, color 0.5s;
+}
+
+main .carousel-full-bleed .carousel-full-bleed-cta a:hover,
+main .carousel-full-bleed .carousel-full-bleed-cta a:focus-visible,
+main .carousel-full-bleed a.button:hover,
+main .carousel-full-bleed a.button:focus-visible {
+  border-color: var(--carousel-full-bleed-link);
+  background-color: var(--carousel-full-bleed-bg);
+  color: var(--carousel-full-bleed-link);
+  text-decoration: none;
+}
+
+/* dots: right-aligned under the slide on mobile */
+.carousel-full-bleed .carousel-full-bleed-indicators {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+  padding-right: 40px;
+  line-height: 0;
+}
+
+.carousel-full-bleed .carousel-full-bleed-indicator {
+  margin: 0 7px;
+}
+
+.carousel-full-bleed .carousel-full-bleed-indicator button {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--carousel-full-bleed-dot-border);
+  border-radius: 50%;
+  background-color: var(--carousel-full-bleed-bg);
+  cursor: pointer;
+}
+
+.carousel-full-bleed .carousel-full-bleed-indicator button:disabled,
+.carousel-full-bleed .carousel-full-bleed-indicator button:hover,
+.carousel-full-bleed .carousel-full-bleed-indicator button:focus-visible {
+  background-color: var(--carousel-full-bleed-link);
+}
+
+.carousel-full-bleed .carousel-full-bleed-indicator button:disabled {
+  cursor: default;
+}
+
+/* round prev/next arrows: desktop only (source shows them from 1280px) */
+.carousel-full-bleed .carousel-full-bleed-navigation {
+  display: none;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.carousel-full-bleed .carousel-full-bleed-navigation button {
+  position: absolute;
+  top: 333px;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--carousel-full-bleed-text);
+  border-radius: 50%;
+  background-color: var(--carousel-full-bleed-bg);
+  color: var(--carousel-full-bleed-text);
+  cursor: pointer;
+}
+
+/* chevron drawn from the source arrow polyline (10 x 17 viewBox) */
+.carousel-full-bleed .carousel-full-bleed-navigation button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 25px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 17'%3E%3Cpolygon points='8.73 0 10 1.24 2.48 8.5 10 15.76 8.73 17 0 8.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: translate(-50%, -50%);
+}
+
+.carousel-full-bleed .carousel-full-bleed-navigation .carousel-full-bleed-prev {
+  left: 52.1528%;
+}
+
+.carousel-full-bleed .carousel-full-bleed-navigation .carousel-full-bleed-next {
+  left: 82.4306%;
+}
+
+.carousel-full-bleed .carousel-full-bleed-navigation .carousel-full-bleed-next::after {
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+
+@media (width >= 900px) {
+  /* photo fills the 900px slide, cover, anchored top-left */
+  .carousel-full-bleed .carousel-full-bleed-slide {
+    flex-direction: row;
+    align-items: flex-start;
+    min-height: 900px;
+  }
+
+  .carousel-full-bleed .carousel-full-bleed-slide-image {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .carousel-full-bleed .carousel-full-bleed-slide-content {
+    width: 48%;
+    margin: 0 0 0 50%;
+    padding: 110px 40px 0;
+    background-color: transparent;
+  }
+
+  .carousel-full-bleed .carousel-full-bleed-slide-content :is(h1, h2, h3) {
+    font-size: 44px;
+    line-height: 46px;
+  }
+
+  /* dots overlay the photo, centred (offset 40px left as on the source) */
+  .carousel-full-bleed .carousel-full-bleed-indicators {
+    position: absolute;
+    right: 40px;
+    bottom: 110px;
+    left: -40px;
+    z-index: 2;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@media (width >= 1200px) {
+  .carousel-full-bleed .carousel-full-bleed-slide-content {
+    width: 25%;
+    margin-left: 57.1%;
+    padding: 186px 0 0;
+  }
+
+  .carousel-full-bleed .carousel-full-bleed-navigation {
+    display: block;
+  }
+
+  .carousel-full-bleed .carousel-full-bleed-indicators {
+    display: none;
+  }
+}

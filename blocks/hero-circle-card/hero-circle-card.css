@@ -1,0 +1,183 @@
+/* hero-circle-card: full-bleed photo with copy inside an outlined circle (right half) */
+
+/* full-bleed: release the section's 1200px content width for this block only */
+main > .section > .hero-circle-card-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.hero-circle-card {
+  --hero-circle-card-font: "avenir next", avenir, helvetica, arial, sans-serif;
+  --hero-circle-card-text: #3c3c3c;
+  --hero-circle-card-heading: #170f5f;
+  --hero-circle-card-link: #1010eb;
+  --hero-circle-card-panel: rgb(255 255 255 / 80%);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--hero-circle-card-text);
+  font-family: var(--hero-circle-card-font);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* mobile: photo contained at the top, copy panel below it */
+.hero-circle-card .hero-circle-card-media {
+  position: relative;
+  aspect-ratio: 14 / 9;
+}
+
+.hero-circle-card .hero-circle-card-media picture,
+.hero-circle-card .hero-circle-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-circle-card .hero-circle-card-media img {
+  max-width: none;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.hero-circle-card .hero-circle-card-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px 44px 24px;
+  background-color: var(--hero-circle-card-panel);
+  text-align: center;
+}
+
+.hero-circle-card .hero-circle-card-content p {
+  margin: 0;
+  font-family: var(--hero-circle-card-font);
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--hero-circle-card-text);
+}
+
+/* short blue bar above the eyebrow: 24px row, 100x6 bar 10px down */
+.hero-circle-card .hero-circle-card-content p.hero-circle-card-accent {
+  padding-block: 10px 8px;
+  line-height: 0;
+}
+
+.hero-circle-card .hero-circle-card-accent img {
+  display: inline-block;
+  width: 100px;
+  height: 6px;
+}
+
+.hero-circle-card .hero-circle-card-content p.hero-circle-card-eyebrow {
+  margin-bottom: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.hero-circle-card .hero-circle-card-content :is(h1, h2, h3) {
+  margin: 0;
+  padding-bottom: 32px;
+  font-family: var(--hero-circle-card-font);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--hero-circle-card-heading);
+}
+
+.hero-circle-card .hero-circle-card-content p.hero-circle-card-cta {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
+/* outlined pill CTA */
+main .hero-circle-card .hero-circle-card-cta a:any-link,
+main .hero-circle-card a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 32px 0;
+  border: 1px solid var(--hero-circle-card-link);
+  border-radius: 24px;
+  padding: 0 32px;
+  background-color: transparent;
+  color: var(--hero-circle-card-link);
+  font-family: var(--hero-circle-card-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color 0.5s, color 0.5s;
+}
+
+main .hero-circle-card .hero-circle-card-cta a:hover,
+main .hero-circle-card .hero-circle-card-cta a:focus-visible,
+main .hero-circle-card a.button:hover,
+main .hero-circle-card a.button:focus-visible {
+  border-color: var(--hero-circle-card-link);
+  background-color: #fff;
+  color: var(--hero-circle-card-link);
+  text-decoration: none;
+}
+
+/* desktop: photo covers the block, copy sits in an outlined circle on the right half */
+@media (width >= 900px) {
+  .hero-circle-card {
+    flex-direction: row;
+    align-items: center;
+    min-height: 900px;
+  }
+
+  .hero-circle-card .hero-circle-card-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .hero-circle-card .hero-circle-card-media img {
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .hero-circle-card .hero-circle-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 506px;
+    height: 506px;
+    margin-inline-start: min(50%, calc(100% - 530px));
+    border: 8px solid var(--hero-circle-card-link);
+    border-radius: 50%;
+    padding: 24px 44px;
+  }
+
+  .hero-circle-card .hero-circle-card-content :is(h1, h2, h3) {
+    font-size: 36px;
+    line-height: 40px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-circle-card .hero-circle-card-content {
+    width: 586px;
+    height: 586px;
+    margin-inline-start: 50%;
+    padding: 24px 64px;
+  }
+
+  .hero-circle-card .hero-circle-card-content :is(h1, h2, h3) {
+    font-size: 44px;
+    line-height: 52px;
+  }
+}

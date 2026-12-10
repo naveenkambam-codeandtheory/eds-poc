@@ -1,0 +1,23 @@
+{
+  "variantName": "carousel-full-bleed",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Full-bleed slides: photo on the left fading to the page background, text right (eyebrow, H2, small body, outlined pill CTA). Circular prev/next arrow buttons flanking the text; slide dots.",
+  "contentPattern": [
+    [
+      "carousel-full-bleed"
+    ],
+    [
+      "Slide image",
+      "Eyebrow (p), Title (h2), description, CTA link"
+    ],
+    [
+      "... one row per slide"
+    ]
+  ],
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Rotating set of feature stories, each with a photo left and copy right.",
+  "reuseGuidance": "Use for two or more feature slides with the photo-left/text-right layout. For a single panel use hero-image-left. A slide without an image renders text only.",
+  "sourceUrl": "https://www.medtronic.com/in-en/index.html"
+}

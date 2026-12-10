@@ -1,0 +1,175 @@
+/* hero-photo-fade: copy left, full-bleed photo (white fade baked into the image) */
+
+/* full-bleed: release the section's 1200px content width for this block only */
+.hero-photo-fade-container .hero-photo-fade-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.hero-photo-fade {
+  --hero-photo-fade-font: "avenir next", avenir, helvetica, arial, sans-serif;
+  --hero-photo-fade-text: #3c3c3c;
+  --hero-photo-fade-heading: #170f5f;
+  --hero-photo-fade-link: #1010eb;
+  --hero-photo-fade-bg: #fff;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--hero-photo-fade-bg);
+  color: var(--hero-photo-fade-text);
+  font-family: var(--hero-photo-fade-font);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* mobile: photo on top at its native 16:10 ratio, copy below */
+.hero-photo-fade .hero-photo-fade-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.hero-photo-fade .hero-photo-fade-media picture,
+.hero-photo-fade .hero-photo-fade-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-photo-fade .hero-photo-fade-media img {
+  max-width: none;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.hero-photo-fade .hero-photo-fade-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px calc(100% / 12) 0;
+}
+
+.hero-photo-fade .hero-photo-fade-content p {
+  margin: 0;
+  font-family: var(--hero-photo-fade-font);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.09px;
+  color: var(--hero-photo-fade-text);
+}
+
+.hero-photo-fade .hero-photo-fade-content p.hero-photo-fade-eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.hero-photo-fade .hero-photo-fade-content :is(h1, h2, h3) {
+  margin: 0;
+  font-family: var(--hero-photo-fade-font);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 34px;
+  letter-spacing: -0.13px;
+  color: var(--hero-photo-fade-heading);
+}
+
+/* intro copy sits 10px under the title */
+.hero-photo-fade .hero-photo-fade-content p:not(.hero-photo-fade-eyebrow, .hero-photo-fade-cta) {
+  margin-top: 10px;
+}
+
+.hero-photo-fade .hero-photo-fade-content p.hero-photo-fade-cta {
+  margin: 0;
+}
+
+/* outlined pill CTA */
+main .hero-photo-fade .hero-photo-fade-cta a:any-link,
+main .hero-photo-fade a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 32px 0;
+  border: 1px solid var(--hero-photo-fade-link);
+  border-radius: 24px;
+  padding: 0 32px;
+  background-color: transparent;
+  color: var(--hero-photo-fade-link);
+  font-family: var(--hero-photo-fade-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color 0.5s, color 0.5s;
+}
+
+main .hero-photo-fade .hero-photo-fade-cta a:hover,
+main .hero-photo-fade .hero-photo-fade-cta a:focus-visible,
+main .hero-photo-fade a.button:hover,
+main .hero-photo-fade a.button:focus-visible {
+  border-color: var(--hero-photo-fade-link);
+  background-color: #fff;
+  color: var(--hero-photo-fade-link);
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  .hero-photo-fade {
+    flex-direction: row;
+    align-items: center;
+    min-height: 900px;
+  }
+
+  .hero-photo-fade .hero-photo-fade-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .hero-photo-fade .hero-photo-fade-media img {
+    object-position: center center;
+  }
+
+  .hero-photo-fade .hero-photo-fade-content {
+    padding: 0 40px 0 calc(100% / 12 + 40px);
+  }
+
+  .hero-photo-fade .hero-photo-fade-content :is(h1, h2, h3) {
+    max-width: 773px;
+    font-size: 55px;
+    font-weight: 250;
+    line-height: 64px;
+  }
+
+  .hero-photo-fade .hero-photo-fade-content p:not(.hero-photo-fade-eyebrow, .hero-photo-fade-cta) {
+    max-width: 773px;
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-photo-fade .hero-photo-fade-content {
+    padding: 0 calc((100% - 1140px) / 2);
+  }
+
+  .hero-photo-fade .hero-photo-fade-content p.hero-photo-fade-eyebrow {
+    max-width: 518px;
+  }
+
+  .hero-photo-fade .hero-photo-fade-content :is(h1, h2, h3) {
+    max-width: 725px;
+    font-size: 78px;
+    line-height: 82px;
+  }
+
+  .hero-photo-fade .hero-photo-fade-content p:not(.hero-photo-fade-eyebrow, .hero-photo-fade-cta) {
+    max-width: 622px;
+  }
+}

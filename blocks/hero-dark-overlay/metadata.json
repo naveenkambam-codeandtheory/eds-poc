@@ -1,0 +1,22 @@
+{
+  "variantName": "hero-dark-overlay",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Full-bleed dark landscape photo with light text left: eyebrow, large light H2, body paragraph, light outlined pill CTA. The photo belongs to the hero, not to a section background.",
+  "contentPattern": [
+    [
+      "hero"
+    ],
+    [
+      "Background image"
+    ],
+    [
+      "Eyebrow (p), Title (heading), paragraph(s), CTA link"
+    ]
+  ],
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Full-width impact/statement banner over a dark photo.",
+  "reuseGuidance": "Use only when the photo is dark enough for light text across the full width. For light backgrounds with a fading photo use hero-photo-fade or hero-image-left.",
+  "sourceUrl": "https://www.medtronic.com/in-en/index.html"
+}

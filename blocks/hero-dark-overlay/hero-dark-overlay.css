@@ -1,0 +1,175 @@
+/* hero-dark-overlay: full-bleed dark photo with white copy on top (desktop);
+   photo stacked above dark-on-white copy on mobile, as on the source */
+
+/* full-bleed: release the section's 1200px content width for this block only */
+.hero-dark-overlay-container .hero-dark-overlay-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.hero-dark-overlay {
+  --hero-dark-overlay-font: "avenir next", avenir, helvetica, arial, sans-serif;
+  --hero-dark-overlay-text: #3c3c3c;
+  --hero-dark-overlay-link: #1010eb;
+  --hero-dark-overlay-bg: #fff;
+  --hero-dark-overlay-on-dark: #fff;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--hero-dark-overlay-bg);
+  color: var(--hero-dark-overlay-text);
+  font-family: var(--hero-dark-overlay-font);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* mobile: photo on top at its native 2880x1400 ratio, copy below */
+.hero-dark-overlay .hero-dark-overlay-media {
+  position: relative;
+  aspect-ratio: 2880 / 1400;
+}
+
+.hero-dark-overlay .hero-dark-overlay-media picture,
+.hero-dark-overlay .hero-dark-overlay-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-dark-overlay .hero-dark-overlay-media img {
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.hero-dark-overlay .hero-dark-overlay-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px calc(100% / 12) 0;
+}
+
+.hero-dark-overlay .hero-dark-overlay-content p {
+  margin: 0;
+  font-family: var(--hero-dark-overlay-font);
+  color: inherit;
+}
+
+.hero-dark-overlay .hero-dark-overlay-content p.hero-dark-overlay-eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.hero-dark-overlay .hero-dark-overlay-content :is(h1, h2, h3) {
+  margin: 0;
+  font-family: var(--hero-dark-overlay-font);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 34px;
+  letter-spacing: -0.13px;
+  color: inherit;
+}
+
+/* intro copy: source renders it as a 24px h4 with 24px top margin */
+.hero-dark-overlay .hero-dark-overlay-content p:not(.hero-dark-overlay-eyebrow, .hero-dark-overlay-cta) {
+  margin-top: 24px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 30.24px;
+  letter-spacing: -0.09px;
+}
+
+/* outlined pill CTA (blue on white on mobile, white on the photo on desktop) */
+main .hero-dark-overlay .hero-dark-overlay-cta a:any-link,
+main .hero-dark-overlay a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 32px 0;
+  border: 1px solid var(--hero-dark-overlay-link);
+  border-radius: 24px;
+  padding: 0 32px;
+  background-color: transparent;
+  color: var(--hero-dark-overlay-link);
+  font-family: var(--hero-dark-overlay-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color 0.5s, color 0.5s, border-color 0.5s;
+}
+
+main .hero-dark-overlay .hero-dark-overlay-cta a:hover,
+main .hero-dark-overlay .hero-dark-overlay-cta a:focus-visible,
+main .hero-dark-overlay a.button:hover,
+main .hero-dark-overlay a.button:focus-visible {
+  border-color: var(--hero-dark-overlay-link);
+  background-color: #fff;
+  color: var(--hero-dark-overlay-link);
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  .hero-dark-overlay {
+    flex-direction: row;
+    align-items: center;
+    min-height: 700px;
+    background-color: #000;
+    color: var(--hero-dark-overlay-on-dark);
+  }
+
+  .hero-dark-overlay .hero-dark-overlay-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .hero-dark-overlay .hero-dark-overlay-content {
+    padding: 0 calc(100% / 12 + 40px);
+  }
+
+  .hero-dark-overlay .hero-dark-overlay-content :is(h1, h2, h3) {
+    font-size: 55px;
+    font-weight: 250;
+    line-height: 64px;
+  }
+
+  main .hero-dark-overlay .hero-dark-overlay-cta a:any-link,
+  main .hero-dark-overlay a.button:any-link {
+    border-color: var(--hero-dark-overlay-on-dark);
+    color: var(--hero-dark-overlay-on-dark);
+  }
+
+  main .hero-dark-overlay .hero-dark-overlay-cta a:hover,
+  main .hero-dark-overlay .hero-dark-overlay-cta a:focus-visible,
+  main .hero-dark-overlay a.button:hover,
+  main .hero-dark-overlay a.button:focus-visible {
+    border-color: var(--hero-dark-overlay-link);
+    background-color: #fff;
+    color: var(--hero-dark-overlay-link);
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-dark-overlay {
+    min-height: 900px;
+  }
+
+  .hero-dark-overlay .hero-dark-overlay-content {
+    padding: 0 calc((100% - 1140px) / 2);
+  }
+
+  .hero-dark-overlay .hero-dark-overlay-content :is(h1, h2, h3) {
+    max-width: 60%;
+    font-size: 78px;
+    line-height: 82px;
+  }
+}
