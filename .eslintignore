@@ -2,3 +2,4 @@ helix-importer-ui
 *.min.js
 apps/
 tools/integrity-checker/
+tools/parity-check/lib/vendor/
