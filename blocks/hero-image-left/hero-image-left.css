@@ -1,0 +1,171 @@
+/* hero-image-left: full-bleed photo (white fade baked into the image) with copy on the right;
+   stacked on mobile with a translucent copy panel overlapping the photo */
+
+/* full-bleed: release the section's 1200px content width for this block only */
+.hero-image-left-container .hero-image-left-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.hero-image-left {
+  --hero-image-left-font: "avenir next", avenir, helvetica, arial, sans-serif;
+  --hero-image-left-text: #3c3c3c;
+  --hero-image-left-heading: #170f5f;
+  --hero-image-left-link: #1010eb;
+  --hero-image-left-bg: #fff;
+  --hero-image-left-panel: rgb(255 255 255 / 80%);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  background-color: var(--hero-image-left-bg);
+  color: var(--hero-image-left-text);
+  font-family: var(--hero-image-left-font);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* mobile: photo at 150% of the block width, anchored top-left
+   (source: background-size 150% auto, background-position 0 0) */
+.hero-image-left .hero-image-left-media {
+  position: absolute;
+  inset: 0 0 auto;
+  overflow: hidden;
+}
+
+.hero-image-left .hero-image-left-media picture,
+.hero-image-left .hero-image-left-media img {
+  display: block;
+}
+
+.hero-image-left .hero-image-left-media img {
+  width: 150%;
+  max-width: none;
+  height: auto;
+}
+
+/* translucent copy panel starts 62.5% of the block width down the photo */
+.hero-image-left .hero-image-left-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 62.5%;
+  padding: 20px 40px 0;
+  background-color: var(--hero-image-left-panel);
+}
+
+.hero-image-left.no-media .hero-image-left-content {
+  margin-top: 0;
+}
+
+.hero-image-left .hero-image-left-content p {
+  margin: 0 0 24px;
+  font-family: var(--hero-image-left-font);
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--hero-image-left-text);
+}
+
+.hero-image-left .hero-image-left-content p.hero-image-left-eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.hero-image-left .hero-image-left-content :is(h1, h2, h3) {
+  margin: 0;
+  font-family: var(--hero-image-left-font);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 30px;
+  color: var(--hero-image-left-heading);
+}
+
+.hero-image-left .hero-image-left-content p.hero-image-left-cta {
+  margin: 0;
+  line-height: 0;
+}
+
+/* outlined pill CTA */
+main .hero-image-left .hero-image-left-cta a:any-link,
+main .hero-image-left a.button:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 32px 0;
+  border: 1px solid var(--hero-image-left-link);
+  border-radius: 24px;
+  padding: 0 32px;
+  background-color: transparent;
+  color: var(--hero-image-left-link);
+  font-family: var(--hero-image-left-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color 0.5s, color 0.5s;
+}
+
+main .hero-image-left .hero-image-left-cta a:hover,
+main .hero-image-left .hero-image-left-cta a:focus-visible,
+main .hero-image-left a.button:hover,
+main .hero-image-left a.button:focus-visible {
+  border-color: var(--hero-image-left-link);
+  background-color: var(--hero-image-left-bg);
+  color: var(--hero-image-left-link);
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  /* photo covers the whole panel, centred (source: background-size cover, 50% 50%) */
+  .hero-image-left {
+    min-height: 700px;
+  }
+
+  .hero-image-left .hero-image-left-media {
+    inset: 0;
+  }
+
+  .hero-image-left .hero-image-left-media picture,
+  .hero-image-left .hero-image-left-media img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-image-left .hero-image-left-media img {
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .hero-image-left .hero-image-left-content {
+    width: 48%;
+    margin: 0 0 0 50%;
+    padding: 110px 40px 0;
+    background-color: transparent;
+  }
+
+  .hero-image-left .hero-image-left-content :is(h1, h2, h3) {
+    font-size: 44px;
+    line-height: 46px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-image-left {
+    min-height: 900px;
+  }
+
+  .hero-image-left .hero-image-left-content {
+    width: 25%;
+    margin-left: 57.08%;
+    padding: 186px 0 0;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variantName": "hero-circle-card",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Photo on the left fading to the page background; on the right a large circle with an outline containing a short decorative accent bar, eyebrow, centered H2, body and outlined pill CTA.",
+  "contentPattern": [
+    [
+      "hero"
+    ],
+    [
+      "Background image"
+    ],
+    [
+      "Optional accent image (p), Eyebrow (p), Title (heading), paragraph(s), CTA link"
+    ]
+  ],
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Recruiting/careers style promo with copy inside an outlined circular panel beside a photo.",
+  "reuseGuidance": "Use when the copy sits in an outlined circle. The optional first image in the content cell renders as a small decorative accent above the eyebrow.",
+  "sourceUrl": "https://www.medtronic.com/in-en/index.html"
+}

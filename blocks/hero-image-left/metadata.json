@@ -1,0 +1,22 @@
+{
+  "variantName": "hero-image-left",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Single full-bleed panel: photo on the left fading to the page background, text panel right (eyebrow, H2, body, outlined pill CTA). No carousel controls.",
+  "contentPattern": [
+    [
+      "hero"
+    ],
+    [
+      "Background image"
+    ],
+    [
+      "Eyebrow (p), Title (heading), paragraph(s), CTA link"
+    ]
+  ],
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Mid-page feature panel with a photo on the left fading out and copy on the right.",
+  "reuseGuidance": "Use for single-panel features with photo left/text right. If there are multiple rotating panels use carousel-full-bleed; if the text sits inside an outlined circle use hero-circle-card.",
+  "sourceUrl": "https://www.medtronic.com/in-en/index.html"
+}

@@ -1,0 +1,22 @@
+{
+  "variantName": "hero-photo-fade",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "White page background; text left (eyebrow, large light-weight H1, body, outlined pill CTA); lifestyle photo on the right fading into the page background on its left edge. Photo is owned by the block.",
+  "contentPattern": [
+    [
+      "hero"
+    ],
+    [
+      "Background image"
+    ],
+    [
+      "Eyebrow (p), Title (heading), paragraph(s), CTA link"
+    ]
+  ],
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Top-of-page brand hero with copy on the left and a photo on the right that fades into the page background.",
+  "reuseGuidance": "Use when the photo sits right of the text and blends into a light background. For a photo left with text right use hero-image-left; for a dark full-bleed photo with light text use hero-dark-overlay.",
+  "sourceUrl": "https://www.medtronic.com/in-en/index.html"
+}
